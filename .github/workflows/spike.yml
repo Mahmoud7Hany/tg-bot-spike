@@ -1,0 +1,13 @@
+name: spike
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 -m pip install -U "yt-dlp[default]" >/dev/null 2>&1
+          yt-dlp --version; ffmpeg -version | head -1
+          for u in "https://www.youtube.com/watch?v=jNQXAC9IVRw" "https://www.tiktok.com/@scout2015/video/6718335390845095173" "https://www.instagram.com/reel/C0xuvw9Pk4a/" "https://www.facebook.com/watch/?v=10153231379946729" "https://x.com/NASA/status/1580645209003773952"; do
+            echo "=== $u"; yt-dlp --no-warnings -f "b[height<=480]/b" -o "/tmp/out_%(id)s.%(ext)s" "$u" 2>&1 | tail -4 || true
+          done
+          ls -la /tmp/out_* 2>&1 | head
